@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>يلا ننجز | أدواتك الذكية</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#f3f6fc;color:#17243b
+}
+header{
+ background:#142b4d;color:white;
+ padding:25px 16px;text-align:center
+}
+header h1{font-size:30px;margin:5px}
+header p{color:#c8d9ef}
+main{max-width:850px;margin:25px auto;padding:15px}
+h2{text-align:center}
+.tools{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px
+}
+.card{
+ background:white;padding:20px 10px;
+ border-radius:14px;text-align:center;
+ box-shadow:0 3px 12px #00000010;
+ cursor:pointer;border:1px solid #e5eaf2;
+ font-size:17px
+}
+.card:active{background:#e4efff}
+.panel{
+ background:white;padding:20px;
+ border-radius:15px;margin-top:20px;
+ box-shadow:0 3px 12px #00000010
+}
+input,textarea,select{
+ width:100%;padding:13px;margin:8px 0;
+ border:1px solid #ccd5e3;border-radius:9px;
+ font-size:16px
+}
+button{
+ background:#1768d4;color:white;border:0;
+ padding:12px 20px;border-radius:9px;
+ font-size:16px;cursor:pointer;margin:5px
+}
+.result{
+ background:#eaf2ff;padding:15px;
+ border-radius:9px;margin-top:12px;
+ white-space:pre-wrap;overflow-wrap:anywhere
+}
+footer{text-align:center;padding:25px;color:#68758a}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⚡ يلا ننجز</h1>
+<p>كل أدواتك الذكية في مكان واحد</p>
+</header>
+
+<main>
+<h2>اختار أداتك</h2>
+
+<div class="tools">
+<div class="card" onclick="showTool('calc')">🧮<br>حاسبة ذكية</div>
+<div class="card" onclick="showTool('words')">📝<br>عداد الكلمات</div>
+<div class="card" onclick="showTool('convert')">🔄<br>تحويل الوحدات</div>
+<div class="card" onclick="showTool('about')">💡<br>عن الموقع</div>
+</div>
+
+<div class="panel" id="panel">
+<h3>أهلاً بيك في يلا ننجز 👋</h3>
+<p>اختار أي أداة من الأدوات الموجودة فوق وابدأ الاستخدام مجاناً.</p>
+</div>
+</main>
+
+<footer>
+يلا ننجز © 2026 - جميع الحقوق محفوظة
+</footer>
+
+<script>
+function showTool(tool){
+ const p=document.getElementById('panel');
+
+ if(tool==='calc'){
+ p.innerHTML=`
+ <h3>🧮 الحاسبة الذكية</h3>
+ <input id="a" type="number" placeholder="الرقم الأول">
+ <select id="op">
+ <option value="+">جمع +</option>
+ <option value="-">طرح -</option>
+ <option value="*">ضرب ×</option>
+ <option value="/">قسمة ÷</option>
+ </select>
+ <input id="b" type="number" placeholder="الرقم الثاني">
+ <button onclick="calculate()">احسب</button>
+ <div class="result" id="answer">النتيجة هتظهر هنا</div>`;
+ }
+
+ if(tool==='words'){
+ p.innerHTML=`
+ <h3>📝 عداد الكلمات والحروف</h3>
+ <textarea id="txt" rows="6" placeholder="اكتب النص هنا..." oninput="countText()"></textarea>
+ <div class="result" id="count">عدد الكلمات: 0 | عدد الحروف: 0</div>`;
+ }
+
+ if(tool==='convert'){
+ p.innerHTML=`
+ <h3>🔄 تحويل الكيلومتر إلى متر</h3>
+ <input type="number" id="km" placeholder="اكتب المسافة بالكيلومتر">
+ <button onclick="convert()">حوّل إلى متر</button>
+ <div class="result" id="converted">النتيجة هتظهر هنا</div>`;
+ }
+
+ if(tool==='about'){
+ p.innerHTML=`
+ <h3>💡 عن يلا ننجز</h3>
+ <p>منصة عربية مجانية هدفها تسهيل المهام اليومية باستخدام أدوات رقمية بسيطة.</p>
+ <p>نعمل باستمرار على إضافة أدوات جديدة.</p>`;
+ }
+}
+
+function calculate(){
+ let a=Number(document.getElementById('a').value);
+ let b=Number(document.getElementById('b').value);
+ let op=document.getElementById('op').value;
+ if(document.getElementById('a').value==='' || document.getElementById('b').value===''){
+ document.getElementById('answer').textContent='اكتب الرقمين أولاً';
+ return;
+ }
+ if(op==='/' && b===0){
+ document.getElementById('answer').textContent='لا يمكن القسمة على صفر';
+ return;
+ }
+ let r=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:a/b;
+ document.getElementById('answer').textContent='النتيجة: '+r;
+}
+
+function countText(){
+ let t=document.getElementById('txt').value.trim();
+ let words=t?t.split(/\s+/).length:0;
+ document.getElementById('count').textContent=
+ 'عدد الكلمات: '+words+' | عدد الحروف: '+document.getElementById('txt').value.length;
+}
+
+function convert(){
+ let v=document.getElementById('km').value;
+ document.getElementById('converted').textContent=
+ v===''?'اكتب المسافة أولاً':'النتيجة: '+(Number(v)*1000)+' متر';
+}
+</script>
+</body>
+  </html>
